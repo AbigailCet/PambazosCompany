@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CRM - Página de cliente (Mockup)</title>
+  <style>
+    :root{
+      --bg:#f5f7f8;
+      --card:#ffffff;
+      --text:#222;
+      --muted:#6b7280;
+      --accent:#1877f2;
+      --radius:12px;
+      --container-width:1100px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{background:var(--bg); color:var(--text); margin:0; padding:32px; display:flex; justify-content:center}
+    .wrap{width:100%; max-width:var(--container-width)}
+
+    header{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px}
+    h1{font-size:32px; margin:0}
+    .btn{background:var(--accent); color:white; padding:12px 18px; border-radius:10px; border:none; font-weight:600; cursor:pointer}
+
+    .card{background:var(--card); border-radius:var(--radius); padding:28px; box-shadow:0 4px 18px rgba(20,24,32,0.06); display:grid; grid-template-columns:1fr 420px; gap:32px}
+
+    /* left column */
+    .info h2{margin:0 0 14px 0; font-size:24px}
+    .field{margin-bottom:18px}
+    .field label{display:block; font-weight:700; margin-bottom:6px}
+    .value{font-size:16px; color:var(--text)}
+    .muted{color:var(--muted); font-size:14px}
+
+    .edit-row{display:flex; gap:8px; margin-top:8px}
+    .input, textarea{width:100%; padding:10px 12px; border:1px solid #e6e9ee; border-radius:8px; font-size:14px}
+    textarea{min-height:120px; resize:vertical}
+
+    /* right column */
+    .opinions h2{margin:0 0 12px 0; font-size:24px}
+    .comment-form{background:#fbfdff; padding:14px; border-radius:10px; border:1px solid #eef3ff}
+    .prefs{margin:12px 0}
+    .prefs label{display:flex; gap:8px; align-items:center; margin-bottom:8px}
+
+    .add-comment{display:block; margin-top:6px}
+
+    .comments-list{margin-top:20px}
+    .comment{display:flex; gap:12px; padding:12px 0; border-bottom:1px solid #f1f3f5}
+    .avatar{width:40px; height:40px; background:#e6e6e6; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#888; font-weight:700}
+    .c-body{flex:1}
+    .c-meta{display:flex; gap:8px; align-items:center; color:var(--muted); font-size:13px}
+    .c-text{margin-top:6px; font-size:15px}
+
+    /* small screens */
+    @media (max-width:900px){
+      .card{grid-template-columns:1fr;}
+      .opinions{order:2}
+    }
+
+    footer.note{margin-top:14px; color:var(--muted); font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>CRM</h1>
+      <button class="btn" id="btnAddClient">Agregar cliente</button>
+    </header>
+
+    <main class="card" role="main">
+      <section class="info" aria-labelledby="info-title">
+        <h2 id="info-title">Información del cliente</h2>
+
+        <div class="field">
+          <label>Nombre completo</label>
+          <div class="value" id="client-name">John Doe</div>
+        </div>
+
+        <div class="field">
+          <label>Correo electrónico</label>
+          <div class="value" id="client-email">johndoe@example.com</div>
+        </div>
+
+        <div class="field">
+          <label>Teléfono</label>
+          <div class="value" id="client-phone">(123) 456-7890</div>
+        </div>
+
+        <div class="field">
+          <label>Empresa / Cargo</label>
+          <div class="value" id="client-company">Acme Corp / Director</div>
+        </div>
+
+        <div class="field">
+          <label>Fecha de registro</label>
+          <div class="value muted" id="client-registered">20 Marzo 2024</div>
+        </div>
+
+        <div class="edit-row">
+          <button class="btn" id="btnEdit">Editar</button>
+          <button class="btn" id="btnSave" style="background:#10b981; display:none">Guardar</button>
+        </div>
+
+        <!-- editable form (hidden initially) -->
+        <div id="editForm" style="margin-top:18px; display:none">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px">
+            <input class="input" id="inpName" placeholder="Nombre completo" />
+            <input class="input" id="inpEmail" placeholder="Correo electrónico" />
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px">
+            <input class="input" id="inpPhone" placeholder="Teléfono" />
+            <input class="input" id="inpCompany" placeholder="Empresa / Cargo" />
+          </div>
+          <input class="input" id="inpRegistered" placeholder="Fecha de registro (ej. 20 Marzo 2024)" />
+        </div>
+
+        <footer class="note">Tip: usa el botón "Editar" para modificar la información del cliente. Los cambios se guardan localmente en tu navegador.</footer>
+      </section>
+
+      <aside class="opinions" aria-labelledby="opinions-title">
+        <h2 id="opinions-title">Opiniones del cliente</h2>
+
+        <div class="comment-form" aria-label="Formulario de opinión">
+          <textarea id="txtOpinion" placeholder="Escribir opinión..."></textarea>
+
+          <div class="prefs">
+            <div style="font-weight:700; margin-bottom:6px">Preferencias</div>
+            <label><input type="checkbox" value="Producto A" class="pref" checked /> Producto A</label>
+            <label><input type="checkbox" value="Producto B" class="pref" checked /> Producto B</label>
+            <label><input type="checkbox" value="Soporte" class="pref" checked /> Soporte</label>
+          </div>
+
+          <button class="btn add-comment" id="btnAddComment">Agregar comentario</button>
+        </div>
+
+        <div class="comments-list" id="comments"></div>
+      </aside>
+    </main>
+
+  </div>
+
+  <script>
+    // --- Demo: simple client + comments stored in localStorage
+    const sampleClient = {
+      name: 'John Doe',
+      email: 'johndoe@example.com',
+      phone: '(123) 456-7890',
+      company: 'Acme Corp / Director',
+      registered: '20 Marzo 2024'
+    };
+
+    const $ = id => document.getElementById(id);
+
+    // init
+    function loadClient(){
+      const stored = localStorage.getItem('crm_client');
+      const client = stored ? JSON.parse(stored) : sampleClient;
+      $('client-name').textContent = client.name || '';
+      $('client-email').textContent = client.email || '';
+      $('client-phone').textContent = client.phone || '';
+      $('client-company').textContent = client.company || '';
+      $('client-registered').textContent = client.registered || '';
+
+      // fill edit inputs
+      $('inpName').value = client.name || '';
+      $('inpEmail').value = client.email || '';
+      $('inpPhone').value = client.phone || '';
+      $('inpCompany').value = client.company || '';
+      $('inpRegistered').value = client.registered || '';
+    }
+
+    function saveClientFromForm(){
+      const client = {
+        name: $('inpName').value.trim(),
+        email: $('inpEmail').value.trim(),
+        phone: $('inpPhone').value.trim(),
+        company: $('inpCompany').value.trim(),
+        registered: $('inpRegistered').value.trim()
+      };
+      localStorage.setItem('crm_client', JSON.stringify(client));
+      loadClient();
+    }
+
+    // comments
+    function loadComments(){
+      const raw = localStorage.getItem('crm_comments');
+      let comments = raw ? JSON.parse(raw) : [
+        {id:1, author:'John Doe', date:'20 Marzo 2024', text:'El sistema es fácil de usar y me gusta mucho.'},
+        {id:2, author:'Jane Smith', date:'20 Marzo 2024', text:'Me gustaría ver más características avanzadas en el CRM.'}
+      ];
+      // save if none
+      localStorage.setItem('crm_comments', JSON.stringify(comments));
+      renderComments(comments);
+    }
+
+    function renderComments(list){
+      const container = $('comments');
+      container.innerHTML = '';
+      if(!list.length){ container.innerHTML = '<div class="muted">No hay comentarios aún.</div>'; return }
+      list.forEach(c => {
+        const el = document.createElement('div'); el.className = 'comment';
+        el.innerHTML = `
+          <div class="avatar">${(c.author||'U').split(' ').map(x=>x[0]).slice(0,2).join('')}</div>
+          <div class="c-body">
+            <div style="display:flex; justify-content:space-between; align-items:center">
+              <div style="font-weight:700">${escapeHTML(c.author||'Anónimo')}</div>
+              <div class="c-meta">${escapeHTML(c.date||'')}</div>
+            </div>
+            <div class="c-text">${escapeHTML(c.text)}</div>
+          </div>
+        `;
+        container.appendChild(el);
+      })
+    }
+
+    function escapeHTML(s){
+      return (s+'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    // add comment handler
+    $('btnAddComment').addEventListener('click', ()=>{
+      const txt = $('txtOpinion').value.trim();
+      if(!txt){ alert('Escribe una opinión antes de agregar.'); return }
+      const prefs = Array.from(document.querySelectorAll('.pref:checked')).map(i=>i.value);
+      const raw = localStorage.getItem('crm_comments');
+      const comments = raw ? JSON.parse(raw) : [];
+      const newComment = {
+        id: Date.now(),
+        author: $('client-name').textContent || 'Anónimo',
+        date: new Date().toLocaleDateString('es-ES', {day:'2-digit', month:'long', year:'numeric'}),
+        text: txt + (prefs.length ? ('\n\nPreferencias: ' + prefs.join(', ')) : '')
+      };
+      comments.unshift(newComment);
+      localStorage.setItem('crm_comments', JSON.stringify(comments));
+      $('txtOpinion').value = '';
+      // uncheck all prefs
+      document.querySelectorAll('.pref').forEach(i=>i.checked=true);
+      renderComments(comments);
+    });
+
+    // edit info
+    $('btnEdit').addEventListener('click', ()=>{
+      $('editForm').style.display = '';
+      $('btnEdit').style.display = 'none';
+      $('btnSave').style.display = '';
+    });
+    $('btnSave').addEventListener('click', ()=>{
+      saveClientFromForm();
+      $('editForm').style.display = 'none';
+      $('btnEdit').style.display = '';
+      $('btnSave').style.display = 'none';
+    });
+
+    // add client dummy (resets storage)
+    $('btnAddClient').addEventListener('click', ()=>{
+      if(confirm('¿Crear un nuevo cliente de ejemplo y limpiar comentarios?')){
+        localStorage.removeItem('crm_client');
+        localStorage.removeItem('crm_comments');
+        loadClient();
+        loadComments();
+      }
+    });
+
+    // Init on load
+    loadClient();
+    loadComments();
+  </script>
+</body>
+</html>
